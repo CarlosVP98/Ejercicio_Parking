@@ -23,6 +23,7 @@ public class PruebaControlAcceso {
                 throw new RuntimeException(e);
             }
         }
+
         System.out.println("Fin. Plazas libres: " + control.getPlazasLibres() + " (deben ser 2)");
     }
 
