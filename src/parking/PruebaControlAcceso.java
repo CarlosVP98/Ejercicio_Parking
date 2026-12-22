@@ -17,7 +17,11 @@ public class PruebaControlAcceso {
         }
 
         for (Thread coche : coches) {
-            coche.join();
+            try {
+                coche.join();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         }
         System.out.println("Fin. Plazas libres: " + control.getPlazasLibres() + " (deben ser 2)");
     }
