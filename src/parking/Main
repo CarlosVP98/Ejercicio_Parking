@@ -1,0 +1,45 @@
+package parking;
+
+/**
+ * Programa principal: crea el parking y un hilo por cada coche.
+ * Los coches entran y salen indefinidamente (se para desde el IDE).
+ */
+public class Main {
+
+    /** Dispositivo de control compartido por todos los coches. */
+    private final ControlAcceso control;
+
+    /** Un hilo por cada coche del sistema. */
+    private final Thread[] coches;
+
+    /**
+     * @param numPlazas número de plazas del parking (mínimo 1)
+     * @param numCoches número de coches del sistema (mínimo 1)
+     */
+    public Parking(int numPlazas, int numCoches) {
+        if (numCoches < 1) {
+            throw new IllegalArgumentException("Debe haber al menos 1 coche");
+        }
+        control = new ControlAcceso(numPlazas);
+        coches = new Thread[numCoches];
+
+        for (int i = 0; i < numCoches; i++) {
+            String nombre = "Coche " + (i + 1);
+            // Fuera entre 1 y 5 segundos, aparcado entre 2 y 6 segundos
+            Vehiculo vehiculo = new Vehiculo(nombre, control, 1000, 5000, 2000, 6000);
+            coches[i] = new Thread(vehiculo, nombre);
+        }
+    }
+
+    /** Arranca todos los coches. */
+    public void abrir() {
+        for (Thread coche : coches) {
+            coche.start();
+        }
+    }
+
+    public static void main(String[] args) {
+        Parking parking = new Parking(3, 8);
+        parking.abrir();
+    }
+}
